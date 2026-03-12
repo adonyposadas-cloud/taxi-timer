@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Taxi Timer">
+<meta name="theme-color" content="#0a0a14">
+<meta name="format-detection" content="telephone=no">
+<title>Taxi Timer</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #0a0a14;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  img {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 1.5rem;
+    border-radius: 24px;
+  }
+  h1 {
+    color: #e5e7eb;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  p {
+    color: #6b7280;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+  .loader {
+    margin-top: 2rem;
+    width: 40px;
+    height: 40px;
+    border: 3px solid #1e2a3a;
+    border-top-color: #3b82f6;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+  <img src="/icons/icon-192x192.png" alt="Taxi Timer">
+  <h1>TAXI TIMER</h1>
+  <p>Cargando...</p>
+  <div class="loader"></div>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(function() {});
+  }
+  setTimeout(function() {
+    window.location.href = "https://script.google.com/macros/s/AKfycbzGZ5ijGK5veYIDWdwKZAAZeXCKMeiNpsppMCeP2GVYWph9BUjj2D2S81bM17F_gmKo5g/exec";
+  }, 1500);
+</script>
+</body>
+</html>
